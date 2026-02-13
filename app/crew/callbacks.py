@@ -3,7 +3,7 @@ from fastapi import HTTPException, status
 from langsmith import traceable
 
 
-@traceable(run_type="callback")
+@traceable(run_type="parser")
 def question_relevancy_callback(task_output: TaskOutput) -> None:
     """
     Callback for the question relevancy task.

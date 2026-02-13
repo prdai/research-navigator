@@ -27,7 +27,7 @@ from app.crew.tools import (
 )
 
 
-@traceable(run_type="crew")
+@traceable(run_type="chain")
 def get_research_crew(query: ResearchQuery) -> Crew:
     """
     Create and configure the Research Navigator crew.
@@ -99,7 +99,8 @@ def get_research_crew(query: ResearchQuery) -> Crew:
                 web_search_task,
                 keep_relevant_data_task,
             ],
-            response_pydantic=ResearchResponse,  # Add response_pydantic to the summarizing_task
+            # Add response_pydantic to the summarizing_task
+            response_pydantic=ResearchResponse,
         )
     )
 
