@@ -15,9 +15,9 @@ async def research_navigator(query_data: ResearchQuery) -> ResearchResponse:
     """
     # Pass the query_data directly to get_crew instead of the hashable key
     start_time = time.time()
-    crew = get_crew(query_data.dict(exclude_none=True))
+    crew = get_crew(query_data.model_dump(exclude_none=True))
     response = await crew.kickoff_async(
-        inputs=query_data.dict(exclude_none=True),
+        inputs=query_data.model_dump(exclude_none=True),
     )
     end_time = time.time()
     print(response)

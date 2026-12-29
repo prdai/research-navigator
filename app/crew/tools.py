@@ -1,13 +1,11 @@
+from crewai_tools import QdrantVectorSearchTool, TavilyExtractorTool, TavilySearchTool
 from langsmith import traceable
 
-from ..config import (
+from app.config import (
     qdrant_vector_search_tool_config,
     tavily_extractor_tool_config,
     tavily_search_tool_config,
 )
-from ..temp.qdrant_search_tool import QdrantVectorSearchTool
-from ..temp.tavily_extractor_tool import TavilyExtractorTool
-from ..temp.tavily_search_tool import TavilySearchTool
 
 
 @traceable(run_type="tool")
@@ -22,4 +20,4 @@ def get_tavily_search_tool() -> TavilySearchTool:
 
 @traceable(run_type="tool")
 def get_qdrant_vector_search_tool() -> QdrantVectorSearchTool:
-    return QdrantVectorSearchTool(**qdrant_vector_search_tool_config)
+    return QdrantVectorSearchTool(qdrant_config=qdrant_vector_search_tool_config)
