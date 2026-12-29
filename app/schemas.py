@@ -9,13 +9,13 @@ class ResearchQuery(BaseModel):
     additional_params: dict | None = None
 
     def __hash__(self) -> int:
-        dict_items = tuple(frozenset(self.dict(exclude_none=True).items()))
+        dict_items = tuple(frozenset(self.model_dump(exclude_none=True).items()))
         return hash(dict_items)
 
-    def __eq__(self, other: "ResearchQuery") -> bool:
+    def __eq__(self, other: object) -> bool:
         if not isinstance(other, ResearchQuery):
             return False
-        return self.dict(exclude_none=True) == other.dict(exclude_none=True)
+        return self.model_dump(exclude_none=True) == other.model_dump(exclude_none=True)
 
     @computed_field
     @property

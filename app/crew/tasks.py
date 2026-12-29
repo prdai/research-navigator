@@ -9,7 +9,7 @@ from .callbacks import question_relevancy_callback
 
 @traceable(run_type="llm")
 def get_question_relevancy_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "question_relevancy.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "question_relevancy.txt")
     return Task(
         agent=task_input.agent,
         description=f"Evaluate if the question '{
@@ -34,7 +34,7 @@ def get_question_relevancy_task(task_input: TaskInput) -> Task:
 
 @traceable(run_type="llm")
 def get_research_approach_creation_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "research_approach.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "research_approach.txt")
     return Task(
         agent=task_input.agent,
         description=f"Create a comprehensive research approach for the question: '{
@@ -57,7 +57,7 @@ def get_research_approach_creation_task(task_input: TaskInput) -> Task:
 
 @traceable(run_type="llm")
 def get_search_query_generation_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "search_queries.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "search_queries.txt")
     return Task(
         agent=task_input.agent,
         description=f"Generate a diverse set of search queries related to the research question: '{
@@ -80,7 +80,7 @@ def get_search_query_generation_task(task_input: TaskInput) -> Task:
 
 @traceable(run_type="llm")
 def get_rag_retrieval_results_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "rag_retrieval_results.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "rag_retrieval_results.txt")
     return Task(
         agent=task_input.agent,
         description=f"Using Retrieval Augmented Generation (RAG), retrieve relevant information from the knowledge base to answer the research question: '{
@@ -103,11 +103,11 @@ def get_rag_retrieval_results_task(task_input: TaskInput) -> Task:
 
 @traceable(run_type="llm")
 def get_web_search_results_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "web_search_results.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "web_search_results.txt")
     return Task(
         agent=task_input.agent,
         description=f"Conduct comprehensive web searches using the generated queries to find the most relevant and up-to-date information related to the research question: '{
-            task_input.query.query.query
+            task_input.query.query
         }'. Focus on authoritative sources, recent publications, and diverse perspectives.{
             task_input.query.context_info
         }",
@@ -126,11 +126,11 @@ def get_web_search_results_task(task_input: TaskInput) -> Task:
 
 @traceable(run_type="llm")
 def get_keep_relevant_data_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "relevant_data.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "relevant_data.txt")
     return Task(
         agent=task_input.agent,
         description=f"Critically evaluate all gathered information (from RAG and web searches) based on its direct relevance to the research question: '{
-            task_input.query.query.query
+            task_input.query.query
         }'. Apply a strict filter, discarding any information that is tangential, low-quality, or lacks credible sourcing. Retain only the most pertinent and verifiable data points.{
             task_input.query.context_info
         }",
@@ -149,7 +149,7 @@ def get_keep_relevant_data_task(task_input: TaskInput) -> Task:
 
 @traceable(run_type="llm")
 def get_summarizing_task(task_input: TaskInput) -> Task:
-    output_file = task_input.output_file if task_input.output_file else Path("out") / "research_synthesis.txt"
+    output_file = task_input.output_file if task_input.output_file else str(Path("out") / "research_synthesis.txt")
     return Task(
         agent=task_input.agent,
         description=f"Synthesize the curated, relevant information into a final, comprehensive, and coherent report answering the research question: '{

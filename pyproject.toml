@@ -3,17 +3,15 @@ name = "research_navigator"
 version = "0.1.0"
 description = "Research-Navigator using crewAI"
 authors = [{ name = "Ranuga Gamage", email = "go2ranuga@gmail.com" }]
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.11,<3.14"
 dependencies = [
-    "crewai[tools]>=0.108.0,<1.0.0",
-    "fastapi[standard]>=0.115.12",
-    "langsmith>=0.3.24",
-    "loguru",
-    "onnxruntime==1.21.1",
-    "pydantic>=2.11.3",
-    "pydantic-core>=2.14.6,<3.0.0",
-    "qdrant-client>=1.13.3",
-    "tavily-python>=0.7.2",
+    "crewai[tools]>=1.15.56,<2.0.0",
+    "fastapi[standard]>=0.170.1",
+    "langsmith>=0.18.3",
+    "loguru>=0.8.0",
+    "pydantic>=2.14.4",
+    "qdrant-client>=1.14.3",
+    "tavily-python>=0.8.5",
 ]
 
 [project.scripts]
@@ -37,5 +35,5 @@ entrypoint = "cd app && uv run fastapi dev"
 
 [dependency-groups]
 dev = [
-    "dockerpyze>=2.1.1"
+    "dockerpyze>=2.2.0",
 ]
