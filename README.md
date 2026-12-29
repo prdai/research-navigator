@@ -96,4 +96,4 @@ Contributions are welcome! Please follow standard fork-and-pull-request workflow
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details (assuming MIT, add a LICENSE file if needed).
+This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
